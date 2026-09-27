@@ -1,0 +1,19 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["4MHPKFQYCQ.arcsky.steph.deadon"],
+        "components": [
+          {
+            "/": "/deadon/*",
+            "comment": "A duel code, as a web link. The code rides in the fragment (/deadon/#DO1-...), which iOS hands to the app along with the rest of the URL."
+          },
+          {
+            "/": "/deadon",
+            "comment": "The page itself, with or without a trailing code."
+          }
+        ]
+      }
+    ]
+  }
+}
