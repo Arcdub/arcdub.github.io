@@ -61,6 +61,12 @@
   .store.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
   .store.main:hover{filter:brightness(1.06)}
   .store svg{width:16px;height:16px;fill:currentColor;flex:none}
+  /* the official store badges, the same height: Google's image carries its own clear space (41-42 px of 646 x 250), offset here */
+  .badges{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+  .badge{display:block;border-radius:9px;transition:transform .15s,filter .15s}
+  .badge:hover{transform:translateY(-1px);filter:brightness(1.12)}
+  .badge img{display:block;height:44px;width:auto}
+  .badge.gp img{height:65.5px;margin:-10.75px -10.75px -10.75px -11px}
   .soon{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--soon)}
   .soon i{width:7px;height:7px;border-radius:50%;background:var(--soon)}
   .tag{position:absolute;top:18px;right:18px;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--soon);
@@ -93,9 +99,9 @@
       <div class="body">
         <div><h2>DEAD ON</h2><div class="kind">Daily precision game</div></div>
         <p>34 tiny games of timing, aim and nerve. Five new ones every day, the same five for everyone, one attempt each. Challenge a friend to your exact rounds.</p>
-        <div class="stores">
-          <a class="store main" href="https://play.google.com/store/apps/details?id=arcsky.steph.deadon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.2v17.6c0 .5.5.8.9.6L20 12.6c.4-.3.4-.9 0-1.2L4.9 2.6c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a>
-          <a class="store" href="https://apps.apple.com/app/id6816738781"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-1.9-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.5 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1-2.9-4.2zM13.9 5.3c.7-.9 1.2-2.1 1.1-3.3-1 .1-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>App Store</a>
+        <div class="badges">
+          <a class="badge gp" href="https://play.google.com/store/apps/details?id=arcsky.steph.deadon"><img src="badges/google-play.png" alt="Get it on Google Play"></a>
+          <a class="badge" href="https://apps.apple.com/app/id6816738781"><img src="badges/app-store.svg" alt="Download on the App Store"></a>
         </div>
       </div>
     </article>
@@ -110,13 +116,13 @@
     <article class="app">
       <div class="top"><img class="icon" src="icons/wallscapes.png" alt=""><div><h2>Wallscapes</h2><div class="kind">Nature wallpapers</div></div></div>
       <p>HD nature, sunset and travel wallpapers. Every photo shot by hand, never stock.</p>
-      <div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=arcsky.steph.wallup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.2v17.6c0 .5.5.8.9.6L20 12.6c.4-.3.4-.9 0-1.2L4.9 2.6c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a></div>
+      <div class="badges"><a class="badge gp" href="https://play.google.com/store/apps/details?id=arcsky.steph.wallup"><img src="badges/google-play.png" alt="Get it on Google Play"></a></div>
     </article>
 
     <article class="app">
       <div class="top"><img class="icon" src="icons/phasewords.png" alt=""><div><h2>Random Phrases</h2><div class="kind">Word mixer</div></div></div>
       <p>A random phrase generator and word game: funny sentences and streaks, and it works offline.</p>
-      <div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=arcsky.steph.phasewords"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.2v17.6c0 .5.5.8.9.6L20 12.6c.4-.3.4-.9 0-1.2L4.9 2.6c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a></div>
+      <div class="badges"><a class="badge gp" href="https://play.google.com/store/apps/details?id=arcsky.steph.phasewords"><img src="badges/google-play.png" alt="Get it on Google Play"></a></div>
     </article>
 
     <article class="app">

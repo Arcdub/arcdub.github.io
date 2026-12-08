@@ -20,6 +20,11 @@
   .note { color: #8B94A6; font-size: 13px; max-width: 420px; line-height: 1.5; margin-top: 18px; }
   .nocode h1 { font-size: 36px; }
   [hidden] { display: none !important; }
+  /* the official store badges, the same height (Google's image carries its own clear space, offset here) */
+  .badges { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; margin: 6px auto 4px; }
+  .badge { display: block; border-radius: 9px; }
+  .badge img { display: block; height: 48px; width: auto; }
+  .badge.gp img { height: 71.5px; margin: -11.75px -11.75px -11.75px -12px; }
 </style>
 </head>
 <body>
@@ -37,14 +42,18 @@
     <div class="eyebrow">A FRIEND CHALLENGED YOU</div>
     <div class="code" id="code"></div>
     <a class="btn primary" id="open" href="#">OPEN IN DEAD ON</a>
-    <a class="btn ghost" id="get" href="#">GET DEAD ON ON GOOGLE PLAY</a>
-    <a class="btn ghost" id="get-ios" href="#" hidden>GET DEAD ON ON THE APP STORE</a>
+    <div class="badges">
+      <a class="badge gp" id="get" href="#"><img src="../badges/google-play.png" alt="Get it on Google Play"></a>
+      <a class="badge" id="get-ios" href="#" hidden><img src="../badges/app-store.svg" alt="Download on the App Store"></a>
+    </div>
     <p class="note" id="note">You play their exact rounds, one attempt each, then see who did better. Don't have the app yet? The store link carries the code, so it opens the duel after you install.</p>
   </div>
 
   <div id="plain" hidden>
-    <a class="btn primary" id="get2" href="#">GET DEAD ON ON GOOGLE PLAY</a>
-    <a class="btn ghost" id="get2-ios" href="#">GET DEAD ON ON THE APP STORE</a>
+    <div class="badges">
+      <a class="badge gp" id="get2" href="#"><img src="../badges/google-play.png" alt="Get it on Google Play"></a>
+      <a class="badge" id="get2-ios" href="#"><img src="../badges/app-store.svg" alt="Download on the App Store"></a>
+    </div>
     <p class="note">34 tiny games of timing, aim and nerve. Five a day, the same five for everyone, one attempt each.</p>
   </div>
 </main>
@@ -83,7 +92,7 @@
   } else {
     $('plain').hidden = false;
     $('get2').href = STORE; $('get2-ios').href = APPLE;
-    if (ios) { $('get2').hidden = true; $('get2-ios').className = 'btn primary'; }
+    if (ios) $('get2').hidden = true;
     else if (android) $('get2-ios').hidden = true;
     $('main').classList.add('nocode');
   }
