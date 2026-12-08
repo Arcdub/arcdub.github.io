@@ -1,0 +1,20 @@
+{
+  "_note": "The apps on arcdub.github.io, in page order. tools/sync.mjs reads each one's live listings every day and rebuilds the page from them; only these fields are kept by hand. name and kind are the card's title and label (the stores' titles carry search words). play is the Google Play id, apple the iOS bundle id, github a public repo whose fastlane listing and releases stand in for a store. fallback is shown until the app has a live listing anywhere; the first listing that appears replaces it.",
+  "apps": [
+    { "id": "deadon", "name": "DEAD ON", "kind": "Daily precision game", "feature": true,
+      "play": "arcsky.steph.deadon", "apple": "arcsky.steph.deadon" },
+    { "id": "sipslide", "name": "Sip Slide", "kind": "Cozy merge puzzle",
+      "play": "arcsky.steph.sipslide", "apple": "arcsky.steph.sipslide",
+      "fallback": {
+        "short": "Slide drinks across a cozy porch table. Match two to make the next one.",
+        "about": "A little drink-merging game set on a cozy porch. Slide a drink up the table, and when it bumps into the same drink the two become the next one on the menu. Keep everything behind the dashed line and play as long as you like.",
+        "points": ["Four porches for the four seasons, each with ten drinks, its own music and its own sounds",
+                   "Today's table gives everyone the same drinks, so you can compare scores with friends",
+                   "Earn stamps for new porches and cup sets",
+                   "No timers, and no ads unless you choose to watch one for extra stamps"]
+      } },
+    { "id": "wallscapes", "name": "Wallscapes", "kind": "Nature wallpapers", "play": "arcsky.steph.wallup" },
+    { "id": "phasewords", "name": "Random Phrases", "kind": "Word mixer", "play": "arcsky.steph.phasewords" },
+    { "id": "sower", "name": "Sower", "kind": "Offline Bible", "github": "Arcdub/sower", "apk": "Sower-en.apk", "more": "Other languages" }
+  ]
+}

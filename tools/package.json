@@ -1,0 +1,9 @@
+{
+  "name": "arcdub-site-sync",
+  "private": true,
+  "description": "Keeps arcdub.github.io in step with the apps' live store listings (run daily by .github/workflows/sync.yml).",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "sync": "node sync.mjs" },
+  "dependencies": { "sharp": "0.33.5" }
+}

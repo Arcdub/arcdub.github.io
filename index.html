@@ -141,50 +141,46 @@
   </header>
 
   <section class="apps" aria-label="Apps">
+    <!-- apps:cards (written by tools/sync.mjs from the live listings; edit tools/apps.config.json instead) -->
     <article class="app feature" data-app="deadon">
-      <img class="icon" src="icons/deadon.png" alt="">
+      <img class="icon" src="icons/deadon.png?v=mxe0xc6b" alt="">
       <div class="body">
         <div><h2>DEAD ON</h2><div class="kind">Daily precision game</div></div>
-        <p>34 tiny games of timing, aim and nerve. Five new ones every day, the same five for everyone, one attempt each. Challenge a friend to your exact rounds.</p>
-        <div class="badges">
-          <a class="badge gp" href="https://play.google.com/store/apps/details?id=arcsky.steph.deadon"><img src="badges/google-play.png" alt="Get it on Google Play"></a>
-          <a class="badge" href="https://apps.apple.com/app/id6816738781"><img src="badges/app-store.svg" alt="Download on the App Store"></a>
-        </div>
+        <p>34 tiny timing games. Five new ones every day, the same for everyone.</p>
+        <div class="badges"><a class="badge gp" href="https://play.google.com/store/apps/details?id=arcsky.steph.deadon"><img src="badges/google-play.png" alt="Get it on Google Play"></a><a class="badge" href="https://apps.apple.com/app/id6816738781"><img src="badges/app-store.svg" alt="Download on the App Store"></a></div>
       </div>
       <button type="button" class="more" aria-haspopup="dialog">Screenshots and details <b aria-hidden="true">›</b></button>
     </article>
 
     <article class="app" data-app="sipslide">
       <span class="tag">SOON</span>
-      <div class="top"><img class="icon" src="icons/sipslide.png" alt=""><div><h2>Sip Slide</h2><div class="kind">Cozy merge puzzle</div></div></div>
+      <div class="top"><img class="icon" src="icons/sipslide.png?v=a" alt=""><div><h2>Sip Slide</h2><div class="kind">Cozy merge puzzle</div></div></div>
       <p>Slide drinks across a cozy porch table. Match two to make the next one.</p>
       <span class="soon"><i></i>Coming to Google Play and the App Store</span>
       <button type="button" class="more" aria-haspopup="dialog">Screenshots and details <b aria-hidden="true">›</b></button>
     </article>
 
     <article class="app" data-app="wallscapes">
-      <div class="top"><img class="icon" src="icons/wallscapes.png" alt=""><div><h2>Wallscapes</h2><div class="kind">Nature wallpapers</div></div></div>
-      <p>HD nature, sunset and travel wallpapers. Every photo shot by hand, never stock.</p>
+      <div class="top"><img class="icon" src="icons/wallscapes.png?v=mxe0xd57" alt=""><div><h2>Wallscapes</h2><div class="kind">Nature wallpapers</div></div></div>
+      <p>HD nature, sunset &amp; travel wallpapers. Every photo shot by hand, never stock.</p>
       <div class="badges"><a class="badge gp" href="https://play.google.com/store/apps/details?id=arcsky.steph.wallup"><img src="badges/google-play.png" alt="Get it on Google Play"></a></div>
       <button type="button" class="more" aria-haspopup="dialog">Screenshots and details <b aria-hidden="true">›</b></button>
     </article>
 
     <article class="app" data-app="phasewords">
-      <div class="top"><img class="icon" src="icons/phasewords.png" alt=""><div><h2>Random Phrases</h2><div class="kind">Word mixer</div></div></div>
-      <p>Mix random words into funny phrases and keep your streak going. Works offline.</p>
+      <div class="top"><img class="icon" src="icons/phasewords.png?v=mxe0xgj8" alt=""><div><h2>Random Phrases</h2><div class="kind">Word mixer</div></div></div>
+      <p>Random phrase generator &amp; word game. Funny sentences, streaks, no ads, offline</p>
       <div class="badges"><a class="badge gp" href="https://play.google.com/store/apps/details?id=arcsky.steph.phasewords"><img src="badges/google-play.png" alt="Get it on Google Play"></a></div>
       <button type="button" class="more" aria-haspopup="dialog">Screenshots and details <b aria-hidden="true">›</b></button>
     </article>
 
     <article class="app" data-app="sower">
-      <div class="top"><img class="icon" src="icons/sower.png" alt=""><div><h2>Sower</h2><div class="kind">Offline Bible</div></div></div>
-      <p>The complete Bible, offline and free, in nine languages. It passes itself from phone to phone, with no internet and no account.</p>
-      <div class="stores">
-        <a class="store" href="https://github.com/Arcdub/sower/releases/latest/download/Sower-en.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11.2l3.6-3.6 1.4 1.4L12 17l-5-5 1.4-1.4 3.6 3.6V3zM5 19h14v2H5z"/></svg>Download for Android</a>
-        <a class="store" href="https://github.com/Arcdub/sower/releases/latest">Other languages</a>
-      </div>
+      <div class="top"><img class="icon" src="icons/sower.png?v=mxe0xhh3" alt=""><div><h2>Sower</h2><div class="kind">Offline Bible</div></div></div>
+      <p>Offline red-letter Bible that passes itself phone to phone, no internet needed.</p>
+      <div class="stores"><a class="store" href="https://github.com/Arcdub/sower/releases/latest/download/Sower-en.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11.2l3.6-3.6 1.4 1.4L12 17l-5-5 1.4-1.4 3.6 3.6V3zM5 19h14v2H5z"/></svg>Download for Android</a><a class="store" href="https://github.com/Arcdub/sower/releases/latest">Other languages</a></div>
       <button type="button" class="more" aria-haspopup="dialog">Screenshots and details <b aria-hidden="true">›</b></button>
     </article>
+    <!-- /apps:cards -->
   </section>
 
   <footer>
@@ -210,47 +206,229 @@
 </dialog>
 
 <script>
-// Each app's sheet: what its store listing says, shortened, and its store screenshots (shots/<app>/NN.jpg, 360 px wide).
-var PLAY = 'https://play.google.com/store/apps/details?id=', APPLE = 'https://apps.apple.com/app/id';
-var GP = function (id) { return '<a class="badge gp" href="' + PLAY + id + '"><img src="badges/google-play.png" alt="Get it on Google Play"></a>'; };
-var AS = function (id) { return '<a class="badge" href="' + APPLE + id + '"><img src="badges/app-store.svg" alt="Download on the App Store"></a>'; };
-var APPS = {
-  deadon: { name: 'DEAD ON', kind: 'Daily precision game', shots: 6, h: 783,
-    about: 'Thirty-four small games about timing and precision, scored to the millisecond, each in a painted scene of its own. Every day brings a new set of five, the same for everyone in the world, one go each. A day takes about two minutes.',
-    points: ['The daily five, scored out of 500, with a title for every total from Potato up to Atomic Clock',
-             'Endless and weekly runs, lightning runs, practice and zen',
-             'Duel a friend on your exact rounds',
-             'Your streak, level and rank grow as you play'],
-    get: '<div class="badges">' + GP('arcsky.steph.deadon') + AS('6816738781') + '</div>' },
-  sipslide: { name: 'Sip Slide', kind: 'Cozy merge puzzle', shots: 6, h: 783,
-    about: 'A little drink-merging game set on a cozy porch. Slide a drink up the table, and when it bumps into the same drink the two become the next one on the menu. Keep everything behind the dashed line and play as long as you like.',
-    points: ['Four porches for the four seasons, each with ten drinks, its own music and its own sounds',
-             "Today's table gives everyone the same drinks, so you can compare scores with friends",
-             'Earn stamps for new porches and cup sets',
-             'No timers, and no ads unless you choose to watch one for extra stamps'],
-    get: '<span class="soon"><i></i>Coming to Google Play and the App Store</span>' },
-  wallscapes: { name: 'Wallscapes', kind: 'Nature wallpapers', shots: 6, h: 640,
-    about: 'Every wallpaper is a photograph taken by hand, from Rhode Island beaches to Copenhagen palaces and the dunes outside Abu Dhabi. No stock libraries and no AI.',
-    points: ['337 original HD wallpapers from five countries',
-             'Browse by color or by place, and keep favorites in their own tab',
-             'An automatic changer for the home screen, the lock screen or both',
-             'No account and no ads'],
-    get: '<div class="badges">' + GP('arcsky.steph.wallup') + '</div>' },
-  phasewords: { name: 'Random Phrases', kind: 'Word mixer', shots: 6, h: 640,
-    about: 'Tap the button and get a phrase you did not expect: adjectives, nouns and adverbs mixed into short, ridiculous sentences. Tap again for a completely new one.',
-    points: ['Hold any word you like and reroll the rest',
-             'Five word styles: Classic, Spooky, Wholesome, Sci-Fi and Fantasy',
-             'Climb 22 ranks, keep a daily streak going and hunt for rare words',
-             'Add your own words with My Words'],
-    get: '<div class="badges">' + GP('arcsky.steph.phasewords') + '</div>' },
-  sower: { name: 'Sower', kind: 'Offline Bible', shots: 4, h: 801,
-    about: 'The complete Bible (World English Bible), fully offline. It can send itself to a nearby phone over Bluetooth or Quick Share, with no internet, no account and no app store, so one phone can share it with a whole village.',
-    points: ['Red-letter edition: the words of Jesus in red',
-             'Search every verse, a verse of the day, and it remembers your place',
-             'Nine language editions, each named in its own language',
-             'Asks for no permissions and never touches the network'],
-    get: '<div class="stores"><a class="store" href="https://github.com/Arcdub/sower/releases/latest/download/Sower-en.apk">Download for Android</a><a class="store" href="https://github.com/Arcdub/sower/releases/latest">Other languages</a></div>' }
-};
+// Each app's sheet, written by tools/sync.mjs from the live listings: words, screenshots ([file, width, height] in
+// shots/<app>/), the store badges, and v (changes when its pictures do, so browsers fetch them again).
+var APPS = /*apps:data*/ {
+ "deadon": {
+  "name": "DEAD ON",
+  "kind": "Daily precision game",
+  "v": "mxe0xc6b",
+  "about": "DEAD ON is thirty-four small games about timing and precision, scored to the millisecond, each one played in a painted scene of its own. Every day there's a new set of five and a new Ladder, and everyone in the world gets the same ones. There are also endless and weekly runs, lightning runs, duels with friends, and practice and zen.",
+  "points": [
+   "STOP THE CLOCK: stop a timer on a set time after the digits vanish.",
+   "HOLD IT: press and hold for an exact stretch of time, with no timer on screen.",
+   "THE COUNT: tap an exact number of times before the bar runs out.",
+   "THE RING: tap the instant a growing disc fills the ring.",
+   "THE NEEDLE: catch a sweeping needle that speeds up and slows down."
+  ],
+  "shots": [
+   [
+    "01.jpg",
+    360,
+    640
+   ],
+   [
+    "02.jpg",
+    360,
+    640
+   ],
+   [
+    "03.jpg",
+    360,
+    640
+   ],
+   [
+    "04.jpg",
+    360,
+    640
+   ],
+   [
+    "05.jpg",
+    360,
+    640
+   ],
+   [
+    "06.jpg",
+    360,
+    640
+   ]
+  ],
+  "get": "<div class=\"badges\"><a class=\"badge gp\" href=\"https://play.google.com/store/apps/details?id=arcsky.steph.deadon\"><img src=\"badges/google-play.png\" alt=\"Get it on Google Play\"><\/a><a class=\"badge\" href=\"https://apps.apple.com/app/id6816738781\"><img src=\"badges/app-store.svg\" alt=\"Download on the App Store\"><\/a><\/div>"
+ },
+ "sipslide": {
+  "name": "Sip Slide",
+  "kind": "Cozy merge puzzle",
+  "v": "a",
+  "about": "A little drink-merging game set on a cozy porch. Slide a drink up the table, and when it bumps into the same drink the two become the next one on the menu. Keep everything behind the dashed line and play as long as you like.",
+  "points": [
+   "Four porches for the four seasons, each with ten drinks, its own music and its own sounds",
+   "Today's table gives everyone the same drinks, so you can compare scores with friends",
+   "Earn stamps for new porches and cup sets",
+   "No timers, and no ads unless you choose to watch one for extra stamps"
+  ],
+  "shots": [
+   [
+    "01.jpg",
+    360,
+    783
+   ],
+   [
+    "02.jpg",
+    360,
+    783
+   ],
+   [
+    "03.jpg",
+    360,
+    783
+   ],
+   [
+    "04.jpg",
+    360,
+    783
+   ],
+   [
+    "05.jpg",
+    360,
+    783
+   ],
+   [
+    "06.jpg",
+    360,
+    783
+   ]
+  ],
+  "get": "<span class=\"soon\"><i><\/i>Coming to Google Play and the App Store<\/span>"
+ },
+ "wallscapes": {
+  "name": "Wallscapes",
+  "kind": "Nature wallpapers",
+  "v": "mxe0xd57",
+  "about": "Every wallpaper in this app is a photograph I took myself. No stock libraries, no AI, no scraping - just places I have actually stood, from Rhode Island beaches to Copenhagen palaces and the dunes outside Abu Dhabi. Wallscapes began as a way to preserve the memories of my family's cross-cultural life. Over the years those photos added up, and they turned out to make rather good phone wallpapers.",
+  "points": [
+   "337 original HD wallpapers and backgrounds, all shot by hand",
+   "Five countries: USA, Germany, Denmark, England, and the UAE",
+   "Nature, sunsets, flowers, beaches, forests, architecture, and city streets",
+   "New photos added over time",
+   "Browse by color - twelve palettes, from blue and green to gray and gold"
+  ],
+  "shots": [
+   [
+    "01.jpg",
+    360,
+    640
+   ],
+   [
+    "02.jpg",
+    360,
+    640
+   ],
+   [
+    "03.jpg",
+    360,
+    640
+   ],
+   [
+    "04.jpg",
+    360,
+    640
+   ],
+   [
+    "05.jpg",
+    360,
+    640
+   ],
+   [
+    "06.jpg",
+    360,
+    640
+   ]
+  ],
+  "get": "<div class=\"badges\"><a class=\"badge gp\" href=\"https://play.google.com/store/apps/details?id=arcsky.steph.wallup\"><img src=\"badges/google-play.png\" alt=\"Get it on Google Play\"><\/a><\/div>"
+ },
+ "phasewords": {
+  "name": "Random Phrases",
+  "kind": "Word mixer",
+  "v": "mxe0xgj8",
+  "about": "Random Phrases is a random phrase generator that mixes adjectives, nouns and adverbs into short, ridiculous sentences - \"a dorky American blunder\", \"a cursed tormented headstone\", \"a dystopian gene-spliced exoskeleton\". Tap again and you get a completely new one.",
+  "points": [
+   "Classic - everyday absurdity",
+   "Spooky - cursed, ghoulish, graveyard",
+   "Wholesome - soft, cozy and kind",
+   "Sci-Fi - orbital, gene-spliced, chrome",
+   "Fantasy - jeweled, fabled, arcane"
+  ],
+  "shots": [
+   [
+    "01.jpg",
+    360,
+    640
+   ],
+   [
+    "02.jpg",
+    360,
+    640
+   ],
+   [
+    "03.jpg",
+    360,
+    640
+   ],
+   [
+    "04.jpg",
+    360,
+    640
+   ],
+   [
+    "05.jpg",
+    360,
+    640
+   ],
+   [
+    "06.jpg",
+    360,
+    640
+   ]
+  ],
+  "get": "<div class=\"badges\"><a class=\"badge gp\" href=\"https://play.google.com/store/apps/details?id=arcsky.steph.phasewords\"><img src=\"badges/google-play.png\" alt=\"Get it on Google Play\"><\/a><\/div>"
+ },
+ "sower": {
+  "name": "Sower",
+  "kind": "Offline Bible",
+  "v": "mxe0xhh3",
+  "about": "Sower carries the complete Bible (World English Bible, public domain) and is built to travel: it can send its own APK to a nearby phone over Bluetooth or Quick Share, with no internet, no account, and no app store. Like a seed passed hand to hand: one phone can seed a whole village.",
+  "points": [
+   "Complete 66-book Bible, fully offline: the app requests zero permissions and cannot touch the network",
+   "Red-letter edition: the words of Jesus in red, accurate to the sub-verse level",
+   "Full-text search across every verse, accent-insensitive",
+   "Verse of the day and continue-reading that remembers your exact place",
+   "Tap a verse to share it as text; long-press to copy"
+  ],
+  "shots": [
+   [
+    "01.jpg",
+    360,
+    801
+   ],
+   [
+    "02.jpg",
+    360,
+    801
+   ],
+   [
+    "03.jpg",
+    360,
+    801
+   ],
+   [
+    "04.jpg",
+    360,
+    801
+   ]
+  ],
+  "get": "<div class=\"stores\"><a class=\"store\" href=\"https://github.com/Arcdub/sower/releases/latest/download/Sower-en.apk\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v11.2l3.6-3.6 1.4 1.4L12 17l-5-5 1.4-1.4 3.6 3.6V3zM5 19h14v2H5z\"/><\/svg>Download for Android<\/a><a class=\"store\" href=\"https://github.com/Arcdub/sower/releases/latest\">Other languages<\/a><\/div>"
+ }
+} /*/apps:data*/;
 
 (function () {
   var sheet = document.getElementById('sheet'), shots = document.getElementById('sheet-shots');
@@ -260,11 +438,13 @@ var APPS = {
   if (!sheet.showModal) return;   // a very old browser: the cards and their store links still work
 
   function fill(id) {
-    var a = APPS[id], i, html = '';
-    document.getElementById('sheet-icon').src = 'icons/' + id + '.png';
+    var a = APPS[id], html = '', name = a.name.replace(/[&<>"]/g, '');
+    document.getElementById('sheet-icon').src = 'icons/' + id + '.png?v=' + a.v;
     document.getElementById('sheet-name').textContent = a.name;
     document.getElementById('sheet-kind').textContent = a.kind;
-    for (i = 1; i <= a.shots; i++) html += '<img src="shots/' + id + '/' + (i < 10 ? '0' : '') + i + '.jpg" width="360" height="' + a.h + '" alt="' + a.name + ' screenshot ' + i + '" loading="lazy" decoding="async">';
+    a.shots.forEach(function (s, n) {   // [file, width, height]
+      html += '<img src="shots/' + id + '/' + s[0] + '?v=' + a.v + '" width="' + s[1] + '" height="' + s[2] + '" alt="' + name + ' screenshot ' + (n + 1) + '" loading="lazy" decoding="async">';
+    });
     shots.innerHTML = html; shots.scrollLeft = 0;
     document.getElementById('sheet-about').textContent = a.about;
     document.getElementById('sheet-points').innerHTML = a.points.map(function (p) { return '<li></li>'; }).join('');
