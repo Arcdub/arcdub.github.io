@@ -114,6 +114,14 @@
       "New photos added over time",
       "Browse by color - twelve palettes, from blue and green to gray and gold"
     ],
+    "shotSrc": [
+      "https://play-lh.googleusercontent.com/v_GUJECkHkDUwGTvBKCuiomsNIOt0HkjtlfBoB93vFlsfo81N8kSLKQKAnAmDhT7qa6ajLYhwIeFxRQxbkf_=w720",
+      "https://play-lh.googleusercontent.com/uoUqPIwe7qI7NHuMsyQmSY91lbo8SZQgm_bHTLMHNVdXSPZWofNqfmXoZ82rASdgW8FamLZDnjNdGeRtRfegGg=w720",
+      "https://play-lh.googleusercontent.com/ipq7Wyl0hbsgZqm8f1TMTaLidukfl508xTdDklHy4xCAhXmamZyLWUUG_SteXgouhIMWJ-YvY8gInfMICl0AZg=w720",
+      "https://play-lh.googleusercontent.com/DNEZUM8vtD49nHI5cB2eU3l9Aoc-TzhRK0h_IAuAeSgsrYTgr8U0bL6JUFXaFt_iE9p-YArLOPI2vO89LH2ePA=w720",
+      "https://play-lh.googleusercontent.com/JAqyjM335_L7sWDTKomy0Ua7S-hi74NQrSqM2PqWraKhz14u4nb8XwSQ91RvZOYzJazr6pAh2hRkvHDIq2sqjN8=w720",
+      "https://play-lh.googleusercontent.com/2wUToo4VW8Y5mY-kfQSKf_zmlvFxykB8eDXVBKr4IB_Mg8cYnqTSx7YTXf5BfbF2Tlg3r_m-ANan_290wmrpIbg=w720"
+    ],
     "shots": [
       {
         "file": "01.jpg",
@@ -147,7 +155,7 @@
       }
     ],
     "iconSrc": "https://play-lh.googleusercontent.com/KD8oewHCY3cl6kCL54LIt6vD551JZCpM95LdpRDrL_RIO050Srv_21HlQhFU-NLWCr0sAU9n9xH92qYTtlgFcmE=s256",
-    "v": "mxe0xd57"
+    "v": "mxe0zu28"
   },
   "phasewords": {
     "play": true,
