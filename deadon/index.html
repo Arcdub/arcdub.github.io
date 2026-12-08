@@ -19,6 +19,7 @@
   .ghost { border: 2px solid #2E3644; color: #F2F5F7; background: rgba(21,26,34,.6); }
   .note { color: #8B94A6; font-size: 13px; max-width: 420px; line-height: 1.5; margin-top: 18px; }
   .nocode h1 { font-size: 36px; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -37,12 +38,14 @@
     <div class="code" id="code"></div>
     <a class="btn primary" id="open" href="#">OPEN IN DEAD ON</a>
     <a class="btn ghost" id="get" href="#">GET DEAD ON ON GOOGLE PLAY</a>
-    <p class="note">You play their exact rounds, one attempt each, then see who did better. Don't have the app yet? The store link carries the code, so it opens the duel after you install.</p>
+    <a class="btn ghost" id="get-ios" href="#" hidden>GET DEAD ON ON THE APP STORE</a>
+    <p class="note" id="note">You play their exact rounds, one attempt each, then see who did better. Don't have the app yet? The store link carries the code, so it opens the duel after you install.</p>
   </div>
 
   <div id="plain" hidden>
     <a class="btn primary" id="get2" href="#">GET DEAD ON ON GOOGLE PLAY</a>
-    <p class="note">Twenty-three minigames of timing, aim and nerve. Five a day, the same five for everyone, one attempt each.</p>
+    <a class="btn ghost" id="get2-ios" href="#">GET DEAD ON ON THE APP STORE</a>
+    <p class="note">34 tiny games of timing, aim and nerve. Five a day, the same five for everyone, one attempt each.</p>
   </div>
 </main>
 <script>
@@ -57,17 +60,32 @@
   // Chrome on Android: open the app if it is installed, else fall through to the store
   var intent = 'intent://duel/' + encodeURIComponent(code) + '#Intent;scheme=deadon;package=' + PKG
       + ';S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
+  // iPhone and iPad: the App Store, and the app's own deadon:// link (an installed app normally opens this page's link
+  // itself; this page shows when it did not). iPadOS reports itself as a Mac with a touch screen.
+  var APPLE = 'https://apps.apple.com/app/id6816738781';
+  var ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua);
+  var $ = function (id) { return document.getElementById(id); };
   if (ok) {
-    document.getElementById('duel').hidden = false;
-    document.getElementById('code').textContent = code;
-    document.getElementById('open').href = intent;
-    document.getElementById('get').href = store;
-    var android = /Android/i.test(navigator.userAgent);
+    $('duel').hidden = false;
+    $('code').textContent = code;
+    $('get').href = store; $('get-ios').href = APPLE;
+    if (ios) {
+      $('open').href = 'deadon://duel/' + encodeURIComponent(code);
+      $('get').hidden = true; $('get-ios').hidden = false;
+      $('note').textContent = "You play their exact rounds, one attempt each, then see who did better. Don't have the app yet? Install it, then open this link again.";
+    } else {
+      $('open').href = intent;
+      if (!android) $('get-ios').hidden = false;   // a computer: both stores
+    }
     if (android) setTimeout(function () { location.href = intent; }, 900);
   } else {
-    document.getElementById('plain').hidden = false;
-    document.getElementById('get2').href = STORE;
-    document.getElementById('main').classList.add('nocode');
+    $('plain').hidden = false;
+    $('get2').href = STORE; $('get2-ios').href = APPLE;
+    if (ios) { $('get2').hidden = true; $('get2-ios').className = 'btn primary'; }
+    else if (android) $('get2-ios').hidden = true;
+    $('main').classList.add('nocode');
   }
 })();
 </script>
