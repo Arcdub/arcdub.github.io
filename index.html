@@ -445,7 +445,7 @@ var APPS = /*apps:data*/ {
     a.shots.forEach(function (s, n) {   // [file, width, height]
       html += '<img src="shots/' + id + '/' + s[0] + '?v=' + a.v + '" width="' + s[1] + '" height="' + s[2] + '" alt="' + name + ' screenshot ' + (n + 1) + '" loading="lazy" decoding="async">';
     });
-    shots.innerHTML = html; shots.scrollLeft = 0;
+    shots.innerHTML = html;
     document.getElementById('sheet-about').textContent = a.about;
     document.getElementById('sheet-points').innerHTML = a.points.map(function (p) { return '<li></li>'; }).join('');
     Array.prototype.forEach.call(document.querySelectorAll('#sheet-points li'), function (li, n) { li.textContent = a.points[n]; });
@@ -473,7 +473,8 @@ var APPS = /*apps:data*/ {
   function open(id, card, fromHistory) {
     if (!APPS[id]) return;
     fill(id); openedFrom = card || document.querySelector('[data-app="' + id + '"]');
-    sheet.showModal(); sheet.querySelector('.scroll').scrollTop = 0;
+    // back to the first picture once it is showing (a closed sheet cannot scroll, so it kept the last one's place)
+    sheet.showModal(); sheet.querySelector('.scroll').scrollTop = 0; shots.scrollLeft = 0; arrows();
     fromCard(openedFrom, false);
     if (!fromHistory) { history.pushState({ sheet: id }, '', '#' + id); pushed = true; }
   }
