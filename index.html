@@ -73,6 +73,52 @@
   .tag{position:absolute;top:18px;right:18px;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--soon);
     border:1px solid color-mix(in srgb,var(--soon) 45%,transparent);border-radius:999px;padding:3px 9px}
 
+  /* a card opens its sheet: anywhere on it except its store links, or its "Screenshots and details" button */
+  .app{cursor:pointer}
+  .more{align-self:flex-start;margin-top:-4px;padding:0;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--faint);cursor:pointer;transition:color .15s}
+  .more b{display:inline-block;transition:transform .15s}
+  .app:hover .more,.more:focus-visible{color:var(--accent)}
+  .app:hover .more b{transform:translateX(3px)}
+  .more:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+  .feature .more{position:absolute;right:28px;bottom:24px;margin:0}
+
+  /* the sheet: a card grown into a panel (a bottom sheet on phones) */
+  dialog.sheet{width:min(780px,calc(100vw - 32px));max-height:min(88vh,900px);padding:0;border:1px solid var(--line);border-radius:28px;
+    background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden}
+  dialog.sheet::backdrop{background:rgba(5,8,12,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  dialog.sheet[open]{display:flex;flex-direction:column}
+  html:has(dialog.sheet[open]){overflow:hidden}
+  .sheet .scroll{overflow-y:auto;overscroll-behavior:contain;padding:26px 28px 28px}
+  .sheet .head{display:flex;align-items:center;gap:16px;margin-bottom:20px;padding-right:44px}
+  .sheet .head .icon{width:72px;height:72px;border-radius:18px}
+  .sheet .head h2{font-size:24px;margin:0;letter-spacing:-.01em}
+  .sheet .head .kind{font-size:14px}
+  .sheet .x{position:absolute;top:18px;right:18px;width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;
+    background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--muted);display:grid;place-items:center;z-index:2}
+  .sheet .x:hover{background:color-mix(in srgb,var(--ink) 14%,transparent);color:var(--ink)}
+  .sheet .x svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  .gallery{position:relative;margin:0 -28px 22px}
+  .shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 28px;padding:4px 28px 10px;scrollbar-width:none}
+  .shots::-webkit-scrollbar{display:none}
+  .shots img{height:min(420px,52vh);width:auto;border-radius:18px;scroll-snap-align:start;flex:none;
+    border:1px solid var(--line);background:var(--line)}   /* each at its own shape: width and height attributes keep the space while it loads */
+  .nav{position:absolute;top:calc(50% - 25px);width:40px;height:40px;border-radius:50%;border:1px solid var(--line);cursor:pointer;
+    background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ink);display:grid;place-items:center;backdrop-filter:blur(6px);transition:opacity .15s}
+  .nav svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .nav.prev{left:12px}.nav.next{right:12px}
+  .nav[disabled]{opacity:0;pointer-events:none}
+  .sheet .about{color:var(--muted);font-size:16px;margin:0 0 14px}
+  .points{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px}
+  .points li{position:relative;padding-left:22px;color:var(--ink);font-size:15px}
+  .points li:before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  @media (max-width:640px){
+    dialog.sheet{width:100vw;max-width:100vw;max-height:92vh;margin:auto 0 0;border-radius:26px 26px 0 0;border-bottom:0}
+    .sheet .scroll{padding:22px 20px 26px}
+    .gallery{margin:0 -20px 20px}.shots{padding:4px 20px 10px;scroll-padding:0 20px}
+    .shots img{height:min(380px,50vh)}
+    .nav{display:none}
+  }
+
   footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;
     color:var(--faint);font-size:14px}
   footer a{color:var(--muted);text-decoration:none}
@@ -95,7 +141,7 @@
   </header>
 
   <section class="apps" aria-label="Apps">
-    <article class="app feature">
+    <article class="app feature" data-app="deadon">
       <img class="icon" src="icons/deadon.png" alt="">
       <div class="body">
         <div><h2>DEAD ON</h2><div class="kind">Daily precision game</div></div>
@@ -105,34 +151,39 @@
           <a class="badge" href="https://apps.apple.com/app/id6816738781"><img src="badges/app-store.svg" alt="Download on the App Store"></a>
         </div>
       </div>
+      <button type="button" class="more" aria-haspopup="dialog">Screenshots and details <b aria-hidden="true">›</b></button>
     </article>
 
-    <article class="app">
+    <article class="app" data-app="sipslide">
       <span class="tag">SOON</span>
       <div class="top"><img class="icon" src="icons/sipslide.png" alt=""><div><h2>Sip Slide</h2><div class="kind">Cozy merge puzzle</div></div></div>
       <p>Slide drinks across a cozy porch table. Match two to make the next one.</p>
       <span class="soon"><i></i>Coming to Google Play and the App Store</span>
+      <button type="button" class="more" aria-haspopup="dialog">Screenshots and details <b aria-hidden="true">›</b></button>
     </article>
 
-    <article class="app">
+    <article class="app" data-app="wallscapes">
       <div class="top"><img class="icon" src="icons/wallscapes.png" alt=""><div><h2>Wallscapes</h2><div class="kind">Nature wallpapers</div></div></div>
       <p>HD nature, sunset and travel wallpapers. Every photo shot by hand, never stock.</p>
       <div class="badges"><a class="badge gp" href="https://play.google.com/store/apps/details?id=arcsky.steph.wallup"><img src="badges/google-play.png" alt="Get it on Google Play"></a></div>
+      <button type="button" class="more" aria-haspopup="dialog">Screenshots and details <b aria-hidden="true">›</b></button>
     </article>
 
-    <article class="app">
+    <article class="app" data-app="phasewords">
       <div class="top"><img class="icon" src="icons/phasewords.png" alt=""><div><h2>Random Phrases</h2><div class="kind">Word mixer</div></div></div>
       <p>Mix random words into funny phrases and keep your streak going. Works offline.</p>
       <div class="badges"><a class="badge gp" href="https://play.google.com/store/apps/details?id=arcsky.steph.phasewords"><img src="badges/google-play.png" alt="Get it on Google Play"></a></div>
+      <button type="button" class="more" aria-haspopup="dialog">Screenshots and details <b aria-hidden="true">›</b></button>
     </article>
 
-    <article class="app">
+    <article class="app" data-app="sower">
       <div class="top"><img class="icon" src="icons/sower.png" alt=""><div><h2>Sower</h2><div class="kind">Offline Bible</div></div></div>
       <p>The complete Bible, offline and free, in nine languages. It passes itself from phone to phone, with no internet and no account.</p>
       <div class="stores">
         <a class="store" href="https://github.com/Arcdub/sower/releases/latest/download/Sower-en.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11.2l3.6-3.6 1.4 1.4L12 17l-5-5 1.4-1.4 3.6 3.6V3zM5 19h14v2H5z"/></svg>Download for Android</a>
-        <a class="store" href="https://github.com/Arcdub/sower">Other languages</a>
+        <a class="store" href="https://github.com/Arcdub/sower/releases/latest">Other languages</a>
       </div>
+      <button type="button" class="more" aria-haspopup="dialog">Screenshots and details <b aria-hidden="true">›</b></button>
     </article>
   </section>
 
@@ -142,5 +193,136 @@
     <a href="mailto:arcskydev@gmail.com">Contact</a>
   </footer>
 </main>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-name">
+  <button class="x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+  <div class="scroll">
+    <div class="head"><img class="icon" id="sheet-icon" alt=""><div><h2 id="sheet-name"></h2><div class="kind" id="sheet-kind"></div></div></div>
+    <div class="gallery">
+      <div class="shots" id="sheet-shots" tabindex="0" aria-label="Screenshots"></div>
+      <button class="nav prev" type="button" aria-label="Previous screenshots"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button class="nav next" type="button" aria-label="Next screenshots"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
+    </div>
+    <p class="about" id="sheet-about"></p>
+    <ul class="points" id="sheet-points"></ul>
+    <div id="sheet-get"></div>
+  </div>
+</dialog>
+
+<script>
+// Each app's sheet: what its store listing says, shortened, and its store screenshots (shots/<app>/NN.jpg, 360 px wide).
+var PLAY = 'https://play.google.com/store/apps/details?id=', APPLE = 'https://apps.apple.com/app/id';
+var GP = function (id) { return '<a class="badge gp" href="' + PLAY + id + '"><img src="badges/google-play.png" alt="Get it on Google Play"></a>'; };
+var AS = function (id) { return '<a class="badge" href="' + APPLE + id + '"><img src="badges/app-store.svg" alt="Download on the App Store"></a>'; };
+var APPS = {
+  deadon: { name: 'DEAD ON', kind: 'Daily precision game', shots: 6, h: 783,
+    about: 'Thirty-four small games about timing and precision, scored to the millisecond, each in a painted scene of its own. Every day brings a new set of five, the same for everyone in the world, one go each. A day takes about two minutes.',
+    points: ['The daily five, scored out of 500, with a title for every total from Potato up to Atomic Clock',
+             'Endless and weekly runs, lightning runs, practice and zen',
+             'Duel a friend on your exact rounds',
+             'Your streak, level and rank grow as you play'],
+    get: '<div class="badges">' + GP('arcsky.steph.deadon') + AS('6816738781') + '</div>' },
+  sipslide: { name: 'Sip Slide', kind: 'Cozy merge puzzle', shots: 6, h: 783,
+    about: 'A little drink-merging game set on a cozy porch. Slide a drink up the table, and when it bumps into the same drink the two become the next one on the menu. Keep everything behind the dashed line and play as long as you like.',
+    points: ['Four porches for the four seasons, each with ten drinks, its own music and its own sounds',
+             "Today's table gives everyone the same drinks, so you can compare scores with friends",
+             'Earn stamps for new porches and cup sets',
+             'No timers, and no ads unless you choose to watch one for extra stamps'],
+    get: '<span class="soon"><i></i>Coming to Google Play and the App Store</span>' },
+  wallscapes: { name: 'Wallscapes', kind: 'Nature wallpapers', shots: 6, h: 640,
+    about: 'Every wallpaper is a photograph taken by hand, from Rhode Island beaches to Copenhagen palaces and the dunes outside Abu Dhabi. No stock libraries and no AI.',
+    points: ['337 original HD wallpapers from five countries',
+             'Browse by color or by place, and keep favorites in their own tab',
+             'An automatic changer for the home screen, the lock screen or both',
+             'No account and no ads'],
+    get: '<div class="badges">' + GP('arcsky.steph.wallup') + '</div>' },
+  phasewords: { name: 'Random Phrases', kind: 'Word mixer', shots: 6, h: 640,
+    about: 'Tap the button and get a phrase you did not expect: adjectives, nouns and adverbs mixed into short, ridiculous sentences. Tap again for a completely new one.',
+    points: ['Hold any word you like and reroll the rest',
+             'Five word styles: Classic, Spooky, Wholesome, Sci-Fi and Fantasy',
+             'Climb 22 ranks, keep a daily streak going and hunt for rare words',
+             'Add your own words with My Words'],
+    get: '<div class="badges">' + GP('arcsky.steph.phasewords') + '</div>' },
+  sower: { name: 'Sower', kind: 'Offline Bible', shots: 4, h: 801,
+    about: 'The complete Bible (World English Bible), fully offline. It can send itself to a nearby phone over Bluetooth or Quick Share, with no internet, no account and no app store, so one phone can share it with a whole village.',
+    points: ['Red-letter edition: the words of Jesus in red',
+             'Search every verse, a verse of the day, and it remembers your place',
+             'Nine language editions, each named in its own language',
+             'Asks for no permissions and never touches the network'],
+    get: '<div class="stores"><a class="store" href="https://github.com/Arcdub/sower/releases/latest/download/Sower-en.apk">Download for Android</a><a class="store" href="https://github.com/Arcdub/sower/releases/latest">Other languages</a></div>' }
+};
+
+(function () {
+  var sheet = document.getElementById('sheet'), shots = document.getElementById('sheet-shots');
+  var prev = sheet.querySelector('.prev'), next = sheet.querySelector('.next');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var openedFrom = null, pushed = false;
+  if (!sheet.showModal) return;   // a very old browser: the cards and their store links still work
+
+  function fill(id) {
+    var a = APPS[id], i, html = '';
+    document.getElementById('sheet-icon').src = 'icons/' + id + '.png';
+    document.getElementById('sheet-name').textContent = a.name;
+    document.getElementById('sheet-kind').textContent = a.kind;
+    for (i = 1; i <= a.shots; i++) html += '<img src="shots/' + id + '/' + (i < 10 ? '0' : '') + i + '.jpg" width="360" height="' + a.h + '" alt="' + a.name + ' screenshot ' + i + '" loading="lazy" decoding="async">';
+    shots.innerHTML = html; shots.scrollLeft = 0;
+    document.getElementById('sheet-about').textContent = a.about;
+    document.getElementById('sheet-points').innerHTML = a.points.map(function (p) { return '<li></li>'; }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('#sheet-points li'), function (li, n) { li.textContent = a.points[n]; });
+    document.getElementById('sheet-get').innerHTML = a.get;
+    arrows();
+  }
+  function arrows() {
+    prev.disabled = shots.scrollLeft < 8;
+    next.disabled = shots.scrollLeft + shots.clientWidth >= shots.scrollWidth - 8;
+  }
+  shots.addEventListener('scroll', arrows, { passive: true });
+  window.addEventListener('resize', arrows);
+  shots.addEventListener('load', arrows, true);
+  prev.onclick = function () { shots.scrollBy({ left: -shots.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth' }); };
+  next.onclick = function () { shots.scrollBy({ left: shots.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth' }); };
+
+  // the sheet grows out of the card it came from, and shrinks back into it
+  function fromCard(card, back) {
+    if (reduce || !card || !sheet.animate) return null;
+    var c = card.getBoundingClientRect(), s = sheet.getBoundingClientRect();
+    var t = 'translate(' + (c.left + c.width / 2 - (s.left + s.width / 2)) + 'px,' + (c.top + c.height / 2 - (s.top + s.height / 2)) + 'px) scale(' + Math.max(c.width / s.width, .3) + ',' + Math.max(c.height / s.height, .2) + ')';
+    var frames = [{ transform: t, opacity: 0, borderRadius: '24px' }, { transform: 'none', opacity: 1 }];
+    return sheet.animate(back ? frames.reverse() : frames, { duration: back ? 220 : 340, easing: back ? 'cubic-bezier(.4,0,1,1)' : 'cubic-bezier(.2,.8,.2,1)' });
+  }
+  function open(id, card, fromHistory) {
+    if (!APPS[id]) return;
+    fill(id); openedFrom = card || document.querySelector('[data-app="' + id + '"]');
+    sheet.showModal(); sheet.querySelector('.scroll').scrollTop = 0;
+    fromCard(openedFrom, false);
+    if (!fromHistory) { history.pushState({ sheet: id }, '', '#' + id); pushed = true; }
+  }
+  var closing = false;
+  function close(fromHistory) {
+    if (!sheet.open || closing) return;
+    closing = true;
+    var anim = fromCard(openedFrom, true), done = function () { sheet.close(); closing = false; };
+    if (anim) anim.onfinish = done; else done();
+    if (!fromHistory) { if (pushed) { pushed = false; history.back(); } else history.replaceState(null, '', location.pathname); }
+  }
+
+  document.querySelectorAll('.app[data-app]').forEach(function (card) {
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;   // a store link goes to its store
+      open(card.dataset.app, card, false);
+    });
+  });
+  sheet.querySelector('.x').onclick = function () { close(false); };
+  sheet.addEventListener('cancel', function (e) { e.preventDefault(); close(false); });   // Esc
+  sheet.addEventListener('click', function (e) { if (e.target === sheet) close(false); });   // outside the panel
+  window.addEventListener('popstate', function () {
+    var id = location.hash.slice(1);
+    if (APPS[id]) open(id, null, true); else close(true);
+  });
+  // a link straight to an app (arcdub.github.io/#deadon) opens its sheet
+  var start = location.hash.slice(1);
+  if (APPS[start]) open(start, null, true);
+})();
+</script>
 </body>
 </html>
