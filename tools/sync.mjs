@@ -150,6 +150,7 @@ async function main() {
       if (src) {
         next.short = (gp && gp.short) || (gh && gh.short) || prev.short || f.short || '';   // Apple has no short description
         next.about = about(src.full); next.points = points(src.full);
+        if (!next.points.length && a.points) next.points = a.points;   // a listing written in paragraphs: the config's own points
         if (!next.about) throw new Error('its listing has no description');
         next.shotSrc = src.shots.slice(0, MAX_SHOTS);
         const newShots = JSON.stringify(next.shotSrc) !== JSON.stringify(prev.shotSrc) || !(prev.shots || []).length;

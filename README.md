@@ -11,7 +11,8 @@ sheets in `index.html`, the icons and the screenshots, then publishes if anythin
 the Actions tab (Sync app listings, Run workflow).
 
 - The words come from the listings: the card shows the Play short description; the sheet shows the full
-  description's first paragraph and its first bullet lines. Change a listing and the page follows the next day.
+  description's first paragraph and its first bullet lines. A listing written in plain paragraphs has no bullet lines:
+  the sheet then shows the `points` kept for that app in `tools/apps.config.json`. Change a listing and the page follows the next day.
 - Screenshots: the first six from Google Play (else the App Store, else the repo), 360 px wide.
 - An app is "coming soon" until it has a live listing; when it goes live its badges appear by themselves.
 - If a listing cannot be read (Google changes its page, say), that app keeps what it had and the run is marked
