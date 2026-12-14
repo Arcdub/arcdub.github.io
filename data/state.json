@@ -56,50 +56,54 @@
     "v": "mxe0xc6b"
   },
   "sipslide": {
-    "play": false,
+    "play": true,
     "apple": null,
     "github": null,
     "short": "Slide drinks across a cozy porch table. Match two to make the next one.",
-    "about": "A little drink-merging game set on a cozy porch. Slide a drink up the table, and when it bumps into the same drink the two become the next one on the menu. Keep everything behind the dashed line and play as long as you like.",
-    "points": [
-      "Four porches for the four seasons, each with ten drinks, its own music and its own sounds",
-      "Today's table gives everyone the same drinks, so you can compare scores with friends",
-      "Earn stamps for new porches and cup sets",
-      "No timers, and no ads unless you choose to watch one for extra stamps"
+    "about": "Slide a drink up the table. When it bumps into the same drink, the two turn into the next one on the menu, from the smallest drink up to the biggest. Keep everything behind the dashed line and you can keep going for as long as you like.",
+    "points": [],
+    "shotSrc": [
+      "https://play-lh.googleusercontent.com/pcsb/AEecphZxi5sQ0Ri8GTaM3uqg6TbKEGJn7zgQGeClK03cI9ajdGoYz00gXhVIqLfPIPq_OZgfV75t13orFXUw2f7eRzjSve0UnQ=w720",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphYDs7CLCIWmTbtWT-Msy-OtEQ3IRncw2MxwV7nbMpK5oa2ENlScbQc82Wp4V-TzxdCR7Y0w-HyzRNIDYbBam6WPi8zqFjM=w720",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphZC8JUDQI9_B_ccsY0uwtwARSUcML2bCUx61K2ZwYqyJmWwcB4QgwKRw5SNymu-aklegX1eqgSNOGTRSO6XWnB9vrMsSg=w720",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphbM4hRL4MkgduOwmtjobXvdXwuZNOZ485g4suLZGGEf3xfvPv_Goy9za8vp-bfzV5B72hPrQ6AX2l0VIZYEnLwx6B6Z8rqk=w720",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphYBqG2R8pbxXSCmbaVLtzsPBV_2t78Cj9QQtjzFi7E7ZfhyElntsP9OaGCYFBPdz4Gxr6MvxFbHwNrL6bsfOZ5SqQ73ZqM=w720",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphbyL0FCq-fqyjoXgK9uJSYJ4Clw_mrelLFoRSjvj3vCQNTRJ2EvkOqhZP_u2t9xyQuhQaox7FXWE2M_EMJEwu9a3RXwBGQ=w720"
     ],
     "shots": [
       {
         "file": "01.jpg",
         "w": 360,
-        "h": 783
+        "h": 640
       },
       {
         "file": "02.jpg",
         "w": 360,
-        "h": 783
+        "h": 640
       },
       {
         "file": "03.jpg",
         "w": 360,
-        "h": 783
+        "h": 640
       },
       {
         "file": "04.jpg",
         "w": 360,
-        "h": 783
+        "h": 640
       },
       {
         "file": "05.jpg",
         "w": 360,
-        "h": 783
+        "h": 640
       },
       {
         "file": "06.jpg",
         "w": 360,
-        "h": 783
+        "h": 640
       }
     ],
-    "v": "a"
+    "iconSrc": "https://play-lh.googleusercontent.com/pcsb/AEecphYkXZg1xPutQ6xmrZAbDJoORXkkkwx3j1j8pTsgk4o1_T79RpYfug_uwg4fjhSVNkuOwNJTQWgd8PQ9CVQozHG1J97Kvp4=s256",
+    "v": "mxnrr9zp"
   },
   "wallscapes": {
     "play": true,
