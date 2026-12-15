@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sip Slide</title>
+<meta name="description" content="A cozy drink-merging game on a little porch. Slide a drink up the table, bump it into its twin, and fill the menu.">
+<link rel="canonical" href="https://arcdub.github.io/sipslide/">
+<link rel="icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sip Slide: think you can beat my tab?">
+<meta property="og:description" content="A cozy drink-merging game on a little porch. Free to play.">
+<meta property="og:url" content="https://arcdub.github.io/sipslide/">
+<meta property="og:image" content="https://arcdub.github.io/sipslide/share.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1a120c">
+<!-- Where a tab shared from Sip Slide leads (SipSlide/src/sharecard.ts LINK): an Android phone goes on to
+     Google Play; an iPhone or iPad to the App Store once the app is in it, which is asked of Apple here, so
+     the page needs no change on the day; a computer stays and sees both. -->
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #1a120c; color: #f5ecda; font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { background: radial-gradient(700px 480px at 50% 0, rgba(255, 170, 84, .22), transparent 70%), #1a120c; }
+  main { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 22px; text-align: center; }
+  .pic { width: min(560px, 100%); border-radius: 20px; border: 1px solid rgba(238, 182, 121, .5); box-shadow: 0 18px 50px rgba(0, 0, 0, .5); }
+  h1 { font: italic 600 clamp(40px, 10vw, 58px)/1.1 Fraunces, Georgia, "Times New Roman", serif; margin: 26px 0 6px; }
+  p { margin: 0 0 22px; max-width: 30em; color: #dccdb4; }
+  .btn { display: none; width: min(380px, 100%); padding: 15px 22px; margin: 0 0 12px; border-radius: 16px; font-weight: 700; text-decoration: none; color: #fff3de; background: #7a4f2b; border: 1px solid rgba(243, 207, 138, .55); }
+  .btn.on { display: block; }
+  .soon { display: none; color: #eeb679; font-size: 15px; }
+  .soon.on { display: block; }
+</style>
+</head>
+<body>
+<main>
+  <img class="pic" src="share.jpg" width="1024" height="500" alt="Sip Slide: a cozy porch by a lake in autumn, the stove lit" style="height:auto">
+  <h1>Sip Slide</h1>
+  <p>Slide a drink up the table and bump it into its twin. Two of a kind make the next drink on the menu.</p>
+  <a class="btn on" id="play" href="https://play.google.com/store/apps/details?id=arcsky.steph.sipslide">Get it on Google Play</a>
+  <a class="btn" id="apple" href="https://apps.apple.com/app/id6830454466">Download on the App Store</a>
+  <span class="soon" id="soon">Coming soon to iPhone and iPad</span>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, ua = navigator.userAgent;
+  var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (android) { setTimeout(function () { location.href = $('play').href; }, 350); return; }
+  if (ios) $('play').className = 'btn';
+  // Apple's own lookup says whether it is in the App Store yet
+  window.sipApple = function (d) {
+    var there = d && d.resultCount > 0;
+    $('apple').className = there ? 'btn on' : 'btn';
+    $('soon').className = there ? 'soon' : 'soon on';
+    if (there && ios) location.href = $('apple').href;
+  };
+  var s = document.createElement('script');
+  s.src = 'https://itunes.apple.com/lookup?id=6830454466&callback=sipApple';
+  s.onerror = function () { window.sipApple(null); };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>
